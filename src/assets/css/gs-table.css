@@ -1,0 +1,167 @@
+﻿.table {
+    border: 1px solid #d1d2d4;
+}
+
+    .table thead tr th {
+        text-align: center;
+        color: white;
+        background-color: #849795;
+        font-size: 11px;
+        border-right: solid 1px lightgrey;
+        border-left: solid 1px lightgrey;
+        background-position: left center;
+        background-repeat: no-repeat;
+        display: table-cell;
+        vertical-align: middle;
+        padding: .5em 1.25em;
+    }
+
+    .table tr:hover input, select, textarea {
+        color: #000;
+    }
+
+    .table button,
+    .table button:hover {
+        background-color: transparent;
+    }
+
+    .table button {
+        color: #244656;
+    }
+
+    .table .fa {
+        color: #244656;
+    }
+
+    .table i.gs-green-hover {
+        color: #719B81;
+    }
+
+    .table i.gs-red {
+        color: #b11e2a;
+    }
+
+    .table tr:hover .fa,
+    .table tr:hover button {
+        color: #ddd;
+        cursor: pointer;
+    }
+
+        .table tr:hover .fa:hover,
+        .table tr:hover button:hover,
+        .table tr:hover button:hover .fa {
+            color: #fff;
+        }
+
+    .table tr.even {
+        color: black;
+        background-color: #eaebec;
+    }
+
+    .table tr.odd {
+        color: black;
+        background-color: white;
+    }
+
+        .table tr.even:hover, .table tr.odd:hover {
+            color: white;
+            background-color: #719B81;
+        }
+
+
+    .table tr:hover td a {
+        color: #FFF;
+        text-decoration: none;
+    }
+
+        .table tr:hover td a:hover {
+            color: #000;
+        }
+
+        .table tr:hover td a.js-delete-comment {
+            color: #b11e2a;
+            text-decoration: none;
+        }
+
+            .table tr:hover td a.js-delete-comment:hover {
+                text-decoration: underline;
+            }
+
+    .table .sorting_asc {
+        cursor: pointer;
+        background-image: url("/Content/images/icon_arrow_white_down.png");
+    }
+
+    .table .sorting_desc {
+        cursor: pointer;
+        background-image: url("/Content/images/icon_arrow_white_up.png");
+    }
+
+    .table tbody tr td {
+        vertical-align: middle;
+    }
+
+.dataTables_wrapper .dataTables_length {
+    float: left;
+}
+
+.dataTables_wrapper .dataTables_filter {
+    float: right;
+}
+
+    .dataTables_wrapper .dataTables_filter input {
+        margin-left: 1em;
+    }
+
+.dataTables_wrapper .dataTables_info {
+    float: right;
+}
+
+.dataTables_wrapper .dataTables_paginate {
+    float: left;
+}
+
+    .dataTables_wrapper .dataTables_paginate a {
+        color: #244656;
+    }
+
+        .dataTables_wrapper .dataTables_paginate a:hover {
+            color: #719B81;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+
+
+.dataTables_wrapper .paginate_button {
+    cursor: pointer;
+    margin: 0 .2em 0 .2em;
+}
+
+    .dataTables_wrapper .paginate_button:hover {
+        text-decoration: none;
+    }
+
+    .dataTables_wrapper .paginate_button.previous {
+        margin-right: .5em;
+    }
+
+    .dataTables_wrapper .paginate_button.next {
+        margin-left: .5em;
+    }
+
+.dataTables_scrollHeadInner .dataTable {
+    margin: 0;
+}
+
+
+
+/*----------SCROLL Y TABLE-------------------*/
+
+.dataTables_scrollHead {
+    clear: both;
+}
+
+.dataTables_scrollBody {
+    margin-top: -3px;
+}

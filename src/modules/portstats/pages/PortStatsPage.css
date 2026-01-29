@@ -1,0 +1,155 @@
+.PortStats {
+    width: 97% !important;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+hr {
+    border-color: #244656 !important;
+    margin-top: 10px !important;
+}
+
+.hide {
+    display: none;
+}
+
+#sectionCreate,
+#sectionReports {
+    margin-top: 10px;
+}
+
+#inputCreateDate {
+    width: 100px;
+    height: 25px;
+    text-align: center;
+    color: #244656;
+}
+
+#selectServicer {
+    height: 25px;
+    color: #244656;
+}
+
+.divBody .inputLabel {
+    color: #244656;
+    margin-bottom: 0 !important;
+    margin-left: 5px;
+}
+
+.greystoneCalendar .react-datepicker__header {
+    background-color: #244656;
+    color: #fff;
+}
+
+.greystoneCalendar .react-datepicker__current-month {
+    color: #fff;
+    background-color: #244656;
+}
+
+.greystoneCalendar .react-datepicker__day-name {
+    color: #849795;
+}
+
+#tableReports {
+    width: 50% !important;
+    font-size: 12px !important;
+    border: 1px solid #d3d3d3 !important;
+}
+
+#tableReports thead tr {
+    background-color: #849796;
+    color: #fff;
+}
+
+#tableReports .btn {
+    font-size: 11px !important;
+}
+
+#tableReports tr {
+    height: 30px !important;
+}
+
+#tableReports td {
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+}
+
+#tableReports .btn-primary {
+    background-color: #849795;
+    color: #fff;
+    border-color: #849795;
+}
+
+.button {
+    text-align: center;
+}
+
+#tableReports .btn-primary:hover {
+    background-color: #244656;
+    color: #fff;
+    border-color: #244656;
+}
+
+#tableReports .btn-default:hover {
+    background-color: #fff;
+}
+
+#tableReports .btn-danger {
+    background-color: #a02212;
+    color: #fff;
+    border-color: #a02212;
+}
+
+#tableReports .btn-danger:hover {
+    background-color: #790605;
+    color: #fff;
+    border-color: #790605;
+}
+
+#tableReports label.btn-primary {
+    background-color: #a02212 !important;
+    color: #fff;
+    border-color: #a02212;
+}
+
+#tableReports label.btn-primary:hover {
+    background-color: #790605 !important;
+    color: #fff;
+    border-color: #790605 !important;
+}
+
+#tableReports label.btn-default {
+    background-color: #68AE30 !important;
+    color: #fff;
+    border-color: #68AE30 !important;
+}
+
+#tableReports label.btn-default:hover {
+    background-color: #455c1f !important;
+    color: #fff;
+    border-color: #455c1f !important;
+}
+
+.tableReportsNote {
+    padding-left: 5px;
+    color: #a02212;
+    font-style: italic;
+    font-weight: bold;
+}
+
+.toggle {
+    width: 80px !important;
+    min-height: 25px !important;
+}
+
+    .toggle.btn, .toggle-group .btn {
+        border-radius: 0px !important;
+    }
+
+.toggle-on.btn {
+    padding-top: 4px !important;
+}
+
+.toggle-off.btn {
+    padding-top: 4px !important;
+}

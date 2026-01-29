@@ -1,0 +1,378 @@
+﻿/*==============================================================================================================================
+                                                    TABLE OF CONTENTS
+
+    *GENERAL
+    *COLORS
+    *INPUTS
+    *BUTTONS
+
+==============================================================================================================================*/
+
+/*==============================================================================================================================
+                                                    *GENERAL
+==============================================================================================================================*/
+
+.clear {
+    clear: both;
+}
+
+html {
+     /* USED TO OVERRIDE MAGNIFIC POPUP MODAL ADDING MARGIN AND OVERFLOW HIDDEN */
+    overflow-y: scroll !important;
+    margin: 0 !important;
+}
+
+body {
+    font-family:"Open Sans", sans-serif;
+    font-size: 16px;
+    background-color: #EAEBEC;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.container {
+    width: 97%;
+}
+
+
+.divHeader h1 {
+    margin: 1em 0 0;
+    background-color: #244656;
+    font-size: 1.75em;
+    padding: .5em 0 .5em .5em;
+    color: #FFF;
+}
+
+.divHeader h3 {
+    margin: 0;
+    background-color: #244656;
+    font-size: 1.25em;
+    padding: .5em 0 .5em .5em;
+    color: #FFF;
+    margin-top: 1em;
+}
+
+h2 {
+    color: #244656;   
+    font-size: 1.3em;
+    font-weight:bold;
+    margin: 1em 0 0 0;
+}
+
+hr {
+    border-color: #244656;
+    margin: .2em 0 0;
+}
+
+.italic {
+    font-style:italic;
+}
+
+.bold {
+    font-weight:bold;
+}
+
+.display-none{
+    display:none;
+}
+
+button:focus,
+a:focus {
+    outline:0;
+    text-decoration: none;
+}
+
+.inline-block {
+    display: inline-block;
+}
+
+.gs-hidden {
+    visibility: hidden;
+}
+
+option:disabled {
+    background-color: #d9d9d9;
+    font-style: italic;
+}
+
+.d-inline-block {
+    display: inline-block;
+}
+/*==============================================================================================================================
+                                                    *COLORS
+==============================================================================================================================*/
+
+.gs-white {
+    color: #FFF !important;
+}
+
+.gs-white-bkg {
+    background-color: #FFF !important;
+}
+
+.gs-blue {
+    color: #244656;
+}
+
+.gs-blue-bkg {
+    background-color: #244656;
+}
+
+.gs-light-teal {
+    color: #3485A4 !important;
+}
+
+.gs-light-teal-bkg {
+    background-color: #3485A4 !important;
+}
+
+.gs-teal-lighter {
+    color: #58A0BC !important;
+}
+
+.gs-teal-lighter-bkg {
+    background-color: #58A0BC !important;
+}
+
+.gs-teal-dark {
+    color: #1B566C !important;
+}
+
+.gs-teal-dark-bkg {
+    background-color: #1B566C !important;
+}
+
+
+.gs-green {
+    color: #849795;
+}
+
+.gs-green-bkg {
+    background-color: #849795;
+}
+
+.gs-green-hover {
+    color: #719B81;
+}
+
+.gs-green-hover-bkg {
+    background-color: #719B81;
+}
+
+.gs-lime-light {
+    color: #89AC50;
+}
+
+.gs-lime-light-bkg {
+    background-color: #89AC50 !important;
+}
+
+.gs-lime-dark-bkg {
+    background-color: #567327 !important;
+}
+
+.gs-dark-orange-bkg {
+    background-color: #ff8c00 !important;
+}
+
+.gs-red,
+.modalWrapper p.gs-red {
+    color: #a02122;
+}
+
+.gs-input-error {
+    background-color: #EFB5BA;
+    border:1px solid #a02122;
+}
+
+.gs-datepicker-error {
+    background-color: #EFB5BA;
+    border:1px solid #a02122;
+}
+
+.gs-red-bkg {
+    background-color: #a02122 !important;
+}
+
+.gs-red-bkg:hover {
+    background-color: #790605 !important;
+}
+
+.gs-red-light {
+    color: #BE3F3F;
+}
+
+.gs-red-light-bkg {
+    background-color: #BE3F3F !important;
+}
+
+.gs-yellow,
+.modalWrapper p.gs-yellow {
+    color: #e9aa1f;
+}
+
+.gs-yellow-bkg,
+.modalWrapper p.gs-yellow-bkg {
+    background-color: #e9aa1f !important;
+}
+
+.gs-teal-bkg {
+    background-color: #17779B;
+}
+
+.gs-teal-bkg:hover {
+    background-color: #1b566c !important;
+}
+
+.gs-amethyst {
+    color: #7E2754;
+}
+
+.gs-amethyst-bkg {
+    background-color: #7E2754 !important;
+}
+
+.gs-amethyst-bkg:hover {
+    background-color: #621E41 !important;
+}
+
+.gs-amethyst-light {
+    color: #9A4570;
+}
+
+.gs-amethyst-light-bkg {
+    background-color: #9A4570 !important;
+}
+
+.gs-orange {
+    color: #F28C28;
+}
+
+.gs-salmon-bkg {
+    background-color: #FA8072 !important;
+}
+
+
+/*===============================================================================================================================================
+                                                                  INPUTS & LABELS
+===============================================================================================================================================*/
+input {
+    padding-left: .25em;
+}
+
+input,
+select,
+textarea {
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+select option {
+    outline: none !important;
+    cursor: pointer;
+}
+
+    input[type=checkbox] {
+        width: 1em;
+        height: 1em;
+    }
+
+
+    input[type=checkbox]:checked {
+        -webkit-filter: grayscale(100%);
+    }
+
+    input[disabled],
+    select[disabled],
+    textarea[disabled],
+    button[disabled] {
+        background-color: #dbdbdb;
+        cursor: not-allowed !important;
+    }
+
+        input[disabled].gs-input-error,
+        select[disabled].gs-input-error,
+        textarea[disabled].gs-input-error {
+            background-color: #e4d0d2
+        }
+
+
+label.disabled {
+    color: #aaaaaa;
+}
+
+.hasDatepicker {
+    width: 5.75em !important;
+    cursor:pointer;
+}
+
+.required-field::after {
+    content: " *";
+    color: #b11e2a;
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+/*===============================================================================================================================================
+                                                                     *BUTTONS
+===============================================================================================================================================*/
+button {
+    cursor: pointer;
+    background-color: #849795;
+    color: #FFF;
+    font-size: 1.2em;
+    border: none;
+}
+
+    button:hover {
+        background-color: #849795;
+        color: black;
+    }
+
+.btn,
+.btn:focus,
+.btn-large,
+.btn-large:focus {
+    color: #fff;
+    outline:none;
+}
+
+
+.btn:hover,
+.btn:active,
+.btn:visited,
+.btn-large:active,
+.btn-large:hover,
+.btn-large:visited{
+    outline:none;
+}
+
+    .btn:hover,
+    .btn-large:hover {
+        background-color: #244656;
+        color: #fff;
+    }
+
+.btn-large {
+    font-size: 1.15em;
+}
+
+
+
+/*===============================================================================================================================================
+                                                                     *LINKS
+===============================================================================================================================================*/
+a.disabled,
+a.disabled:hover{
+    cursor: not-allowed !important;
+    pointer-events: none;
+    color:#A19D9D;
+}
+
+
+.placeholder {
+    color: #aaa;
+}
