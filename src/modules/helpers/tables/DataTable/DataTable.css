@@ -1,0 +1,83 @@
+/* Table scroll container */
+.table-scroll-container {
+    max-height: 600px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Custom scrollbar styling */
+.table-scroll-container::-webkit-scrollbar {
+    width: 12px;
+}
+
+.table-scroll-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 6px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 6px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Sticky table headers */
+.table-scroll-container .table thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #698489;
+}
+
+.table-scroll-container .table thead th {
+    background-color: #698489;
+}
+
+/* Override Bootstrap table background colors */
+.table > tbody > tr.even > td,
+.table > tbody > tr.even > th {
+    background-color: #eaebec !important;
+}
+
+.table > tbody > tr.even:hover > td,
+.table > tbody > tr.even:hover > th,
+.table > tbody > tr.odd:hover > td,
+.table > tbody > tr.odd:hover > th {
+    background-color: #719B81 !important;
+    color: white !important;
+}
+
+/* Sorting indicators */
+.table thead th.sorting,
+.table thead th.sorting_asc,
+.table thead th.sorting_desc {
+    user-select: none;
+    position: relative;
+}
+
+.table thead th .sort-icon {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: white;
+}
+
+.table thead th .sort-icon-inactive {
+    opacity: 0.5;
+}
+
+.table thead th.sorting_asc .sort-icon,
+.table thead th.sorting_desc .sort-icon {
+    opacity: 1;
+    font-weight: bold;
+}
+
+.table thead th .th-header-text {
+    display: inline-block;
+}

@@ -50,7 +50,15 @@ hr {
     color: #849795;
 }
 
+.tableReportsNote {
+    padding: 5px;
+    color: #a02212;
+    font-style: italic;
+    font-weight: bold;
+}
+
 #tableReports {
+    margin-left: 5px;
     width: 50% !important;
     font-size: 12px !important;
     border: 1px solid #d3d3d3 !important;
@@ -78,10 +86,6 @@ hr {
     background-color: #849795;
     color: #fff;
     border-color: #849795;
-}
-
-.button {
-    text-align: center;
 }
 
 #tableReports .btn-primary:hover {
@@ -130,26 +134,40 @@ hr {
     border-color: #455c1f !important;
 }
 
-.tableReportsNote {
-    padding-left: 5px;
-    color: #a02212;
-    font-style: italic;
-    font-weight: bold;
+#portStatsTableComponentContainer {
+    margin-left: 5px;
+    width: 98% !important;
+    overflow: auto;
 }
 
-.toggle {
-    width: 80px !important;
-    min-height: 25px !important;
+#portStatsTableContainer {
+    width: max-content;
 }
 
-    .toggle.btn, .toggle-group .btn {
-        border-radius: 0px !important;
-    }
-
-.toggle-on.btn {
-    padding-top: 4px !important;
+#portStatsTableContainer table {
+    font-size: 12px !important;
 }
 
-.toggle-off.btn {
-    padding-top: 4px !important;
+.col .input-group,
+.col-auto {
+    display: none !important;
+}
+
+
+.portStatsTableInput {
+    text-align: center;
+}
+
+
+.react-datepicker__header {
+    background-color: #849795 !important;
+}
+
+.react-datepicker__current-month {
+    color: #fff !important;
+    background-color: #849795 !important;
+}
+
+.react-datepicker__day-name {
+    color: #244656 !important;
 }

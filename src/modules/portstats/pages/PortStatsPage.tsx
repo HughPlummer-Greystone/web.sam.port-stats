@@ -1,19 +1,36 @@
-import { useState } from 'react';
-import ReportsTableComponent from '../components/ReportsTable/ReportsTableComponent';
-import { DatePickerGS } from 'SAMReactComponents';
+import React, { useState } from 'react';
+import { ReportsTableComponent } from '../components/ReportsTable/ReportsTableComponent';
+import PortStatsTableComponent from '../components/PortStatsTable/PortStatsTableComponent';
+import DatePicker from 'react-datepicker';
 import './PortStatsPage.css';
 import 'react-datepicker/dist/react-datepicker.css';
 
 export default function PortStatsPage() {
     const [servicer, setServicer] = useState<string>("");
-    const [startDate, setStartDate] = useState<string>("");
+    const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+
+    const isMonthEnd = (date: Date) => {
+        const nextDay = new Date(date);
+        nextDay.setDate(nextDay.getDate() + 1);
+        return nextDay.getMonth() !== date.getMonth();
+    };
+
+    const filterMonthEndDates = (date: Date) => {
+        return isMonthEnd(date);
+    };
 
     const isValidReportDate = () => {
-        if (startDate) {
-            return true;
-        } else {
-            return false;
+        if (selectedDate) {
+            if (selectedDate?.toDateString() === new Date('12/31/2025').toDateString()) {
+                return true;
+            } else {
+                return false;
+            }
         }
+    }
+
+    const handleCreateReport = () => {
+        console.log('Create Report');
     }
 
     const handleSelectServicer = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -32,23 +49,16 @@ export default function PortStatsPage() {
                     <div className="col-xs-12 row">
                         <label className="bold inputLabel" htmlFor="inputCreateDate">
                         Month End Reports &nbsp;
-                        <DatePickerGS 
-                            selected={startDate ? new Date(startDate) : null} 
-                            hide={false}
-                            showMonthYearPicker={false}
-                            showMonthDropdown={false}
-                            showYearDropdown={false}
-                            hasError={false}
+                        <DatePicker
+                            selected={selectedDate}
+                            onChange={(date: Date | null) => setSelectedDate(date)}
+                            filterDate={filterMonthEndDates}
                             dateFormat="MM/dd/yyyy"
-                            showTimeInput={false}
-                            showTimeSelect={false}
-                            onChange={(date: Date | null) => {
-                                if (date) {
-                                    setStartDate(date.toLocaleDateString());
-                                } else {
-                                    setStartDate("");
-                                }
-                        }} />
+                        />
+                        &nbsp; 
+                        {!isValidReportDate() && (selectedDate !== null && selectedDate !== undefined) && (
+                            <button className="btn btn-primary btn-sm" onClick={handleCreateReport}>Create Report</button>
+                        )}                                       
                         </label>
                     </div>
                 </section>
@@ -63,12 +73,27 @@ export default function PortStatsPage() {
                                 <option value="GSC">GSC</option>
                             </select>
                             <br />
-                        </div>  
-                        <div className="col-xs-12">
-                            <br/>
-                            <ReportsTableComponent servicer={servicer} />
-                        </div>   
-                        <div className="col-xs-12"></div>      
+                        </div> 
+                        {(servicer !== "none" && servicer !== "") && (
+                            <React.Fragment>
+                                <div className="col-xs-12">
+                                    {servicer === "GFC" && (
+                                        <p className="tableReportsNote">*** Any changes to the GFC reports must be initiated in the GSC reports.***</p>
+                                    )} 
+                                    
+                                    {servicer === "GSC" && (
+                                        <p></p>
+                                    )}
+
+                                    <ReportsTableComponent servicer={servicer} selectedDate={selectedDate ?? new Date()} />
+                                </div>   
+                                <div className="col-xs-12">
+                                    <div id="portStatsTableComponentContainer">
+                                        <PortStatsTableComponent />
+                                    </div>
+                                </div>  
+                            </React.Fragment>
+                        )}    
                     </section>
                 )}
             </div>

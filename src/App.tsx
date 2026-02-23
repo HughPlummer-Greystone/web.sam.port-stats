@@ -1,6 +1,6 @@
 import { useRoutes, Navigate } from 'react-router-dom'
 import PortStats from './modules/portstats/pages/PortStatsPage'
-import Details from './modules/details/pages/DetailsPage'
+import EditReports from './modules/editreports/pages/EditReportsPage'
 
 export default function App() {
   const element = useRoutes(
@@ -14,8 +14,8 @@ export default function App() {
         element: <PortStats />
       },
       {
-        path: '/details',
-        element: <Details />
+        path: '/editreports',
+        element: <EditReports />
       }
     ]
   )

@@ -19,16 +19,18 @@ export type DataTableProps<T> = {
   className?: string;
   striped?: boolean;
   bordered?: boolean;
-
   page?: number;
   pageSize?: number;
   searchInput?: string;
   totalItems?: number;
+  sortColumn?: string;
+  sortDirection?: 'asc' | 'desc';
   onPageChange: (page: number) => void;
   onPageSizeChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
   onSearchChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onSearchKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   onClearSearch: () => void;
+  onSort?: (column: string) => void;
 };
 
 export function DataTable<T>({
@@ -39,11 +41,14 @@ export function DataTable<T>({
   pageSize,
   searchInput,
   totalItems,
+  sortColumn,
+  sortDirection,
   onPageChange,
   onPageSizeChange,
   onSearchChange,
   onSearchKeyDown,
   onClearSearch,
+  onSort,
   onRowClick,
   getRowKey
 }: DataTableProps<T>) {
@@ -109,19 +114,46 @@ export function DataTable<T>({
         </div>
       </div>
       
-      <div className="col-xs-12">
+      <div className="col-xs-12 table-scroll-container">
         <table className="table dt-responsive no-wrap data-table-striped">
           <thead>
             <tr>
-              {columns.map((col) => (
-                <th
-                  key={String(col.key)}
-                  style={{ textAlign: col.align ?? "left", width: col.width }}
-                  scope="col"
-                >
-                  {col.header}
-                </th>
-              ))}
+              {columns.map((col) => {
+                const columnKey = String(col.key);
+                const isSorted = sortColumn === columnKey;
+                const sortClass = isSorted 
+                  ? (sortDirection === 'asc' ? 'sorting_asc' : 'sorting_desc')
+                  : 'sorting';
+                
+                let sortIcon = null;
+                if (onSort) {
+                  if (isSorted) {
+                    sortIcon = sortDirection === 'asc' 
+                      ? <span className="sort-icon">▲</span>
+                      : <span className="sort-icon">▼</span>;
+                  } else {
+                    sortIcon = <span className="sort-icon sort-icon-inactive">⇅</span>;
+                  }
+                }
+                
+                return (
+                  <th
+                    key={columnKey}
+                    className={onSort ? sortClass : ''}
+                    style={{ 
+                      textAlign: "center", 
+                      width: col.width,
+                      cursor: onSort ? 'pointer' : 'default',
+                      position: 'relative'
+                    }}
+                    scope="col"
+                    onClick={() => onSort?.(columnKey)}
+                  >
+                    {sortIcon}
+                    <span className="th-header-text">{col.header}</span>
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
@@ -147,10 +179,9 @@ export function DataTable<T>({
                   >
                     {columns.map((col) => {
                       let raw: unknown;
-
-                      if (typeof col.key === "string" && row && typeof row === "object" && row !== null && col.key in row) {
+                      if (typeof col.key === "string" && row && Object.prototype.hasOwnProperty.call(row, col.key)) {
                         raw = (row as Record<string, unknown>)[col.key];
-                      } else if (typeof col.key !== "undefined" && row && typeof row === "object" && row !== null) {
+                      } else if (typeof col.key !== "undefined") {
                         raw = (row as Record<string | number | symbol, unknown>)[col.key as keyof typeof row];
                       } else {
                         raw = undefined;
